@@ -1,5 +1,4 @@
 import core
-import guardrails
 import llm
 import nemoguardrails.library.self_check.input_check
 
@@ -26,11 +25,5 @@ flow custom topic safety check input $model
     bot say "__OFF_TOPIC__"
     abort
 
-flow message handler
-    when user said something
-        global $user_message
-        bot say "{$user_message}"
-        activate message handler
-
 flow main
-  activate message handler
+  input rails $user_message

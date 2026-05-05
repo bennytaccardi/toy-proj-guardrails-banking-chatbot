@@ -2,3 +2,12 @@
 .venv/
 __pycache__/
 .idea/
+.claude/
+.guardrails/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+.DS_Store
