@@ -98,18 +98,15 @@ def create_agent():
                 rails_messages.append({"role": "system", "content": str(message.content)})
 
         rails_messages.insert(0, {"role": "context", "content": {"bot_message": last_bot_message}})
-        print(f"[DEBUG] output_rails bot_message: '{last_bot_message}'")
         result = output_rails_agent.generate(messages=rails_messages)
-        print(f"[DEBUG] output_rails result: {result}")
 
         if isinstance(result, dict):
             content = str(result.get("content", ""))
         else:
             content = str(result)
 
-        if not content:
+        if not content and guard is not None:
             guard_last_bot_message = (guard.validate(last_bot_message)).validated_output
-            print(f"[DEBUG] guard_last_bot_message sanitised result: {guard_last_bot_message}")
             content = guard_last_bot_message
 
         return {"messages": [AIMessage(content=content)]}

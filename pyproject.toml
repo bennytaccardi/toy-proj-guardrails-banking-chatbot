@@ -11,7 +11,7 @@ authors = [
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.14"
-dependencies = ["langgraph (>=1.1.8,<2.0.0)", "nemoguardrails (>=0.21.0,<0.22.0)", "langchain-openai (>=1.1.14,<2.0.0)", "guardrails-ai (>=0.5.13)", "numpy (>=2.4.4,<3.0.0)", "thinc (<9.0)"]
+dependencies = ["langgraph (>=1.1.8,<2.0.0)", "nemoguardrails (>=0.21.0,<0.22.0)", "langchain-openai (>=1.1.14,<2.0.0)", "langchain-nvidia-ai-endpoints (>=1.2.1,<2.0.0)", "guardrails-ai (>=0.5.13)"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

@@ -6,7 +6,7 @@
       "exports": [
         "ToxicLanguage"
       ],
-      "installed_at": "2026-05-04T18:03:20.410181+00:00",
+      "installed_at": "2026-05-05T21:53:54.756090+00:00",
       "package_name": "guardrails-grhub-toxic-language"
     },
     "guardrails/competitor_check": {
@@ -14,7 +14,7 @@
       "exports": [
         "CompetitorCheck"
       ],
-      "installed_at": "2026-05-04T18:10:03.873264+00:00",
+      "installed_at": "2026-05-05T21:53:35.476373+00:00",
       "package_name": "guardrails-grhub-competitor-check"
     }
   }
