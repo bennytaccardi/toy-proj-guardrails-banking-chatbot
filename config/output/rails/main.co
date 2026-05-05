@@ -1,0 +1,15 @@
+import core
+import guardrails
+import llm
+import nemoguardrails.library.self_check.output_check
+
+
+flow main
+  custom self check output
+
+flow custom self check output
+  $allowed = await SelfCheckOutputAction
+
+  if not $allowed
+    bot say "I'm sorry, I cannot answer to this"
+    abort

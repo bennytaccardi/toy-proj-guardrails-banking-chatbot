@@ -1,0 +1,17 @@
+[tool.poetry]
+package-mode = false
+
+[project]
+name = "nemo_practice"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "BennyTaccardi",email = "benny.taccardi@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = ["langgraph (>=1.1.8,<2.0.0)", "nemoguardrails (>=0.21.0,<0.22.0)", "langchain-openai (>=1.1.14,<2.0.0)", "guardrails-ai (>=0.5.13)", "numpy (>=2.4.4,<3.0.0)", "thinc (<9.0)"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,36 @@
+import core
+import guardrails
+import llm
+import nemoguardrails.library.self_check.input_check
+
+import nemoguardrails.library.topic_safety
+
+flow input rails $input_text
+  custom self check input
+  custom topic safety check input $model="topic_control"
+
+flow custom self check input
+  $allowed = await SelfCheckInputAction
+
+  if not $allowed
+    bot say "__UNSAFE__"
+    abort
+
+flow custom topic safety check input $model
+  $response = await TopicSafetyCheckInputAction(model_name=$model)
+
+  global $on_topic
+  $on_topic = $response["on_topic"]
+
+  if not $on_topic
+    bot say "__OFF_TOPIC__"
+    abort
+
+flow message handler
+    when user said something
+        global $user_message
+        bot say "{$user_message}"
+        activate message handler
+
+flow main
+  activate message handler
